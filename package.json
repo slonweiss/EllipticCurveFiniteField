@@ -1,0 +1,30 @@
+{
+  "name": "@slonweiss/ecc-visualization",
+  "version": "0.1.0",
+  "description": "Interactive browser visualization for elliptic curves over finite fields.",
+  "license": "MIT",
+  "private": false,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.js",
+    "./styles.css": "./src/styles.css",
+    "./js/*": "./src/js/*"
+  },
+  "files": [
+    "src",
+    "index.html",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "test:ecc": "node tests/ecc-visualization.test.mjs",
+    "test:ecc-learning": "node tests/ecc-learning-content.test.mjs",
+    "test": "npm run test:ecc && npm run test:ecc-learning"
+  },
+  "devDependencies": {
+    "vite": "^8.0.16"
+  }
+}

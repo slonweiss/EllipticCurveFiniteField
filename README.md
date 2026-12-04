@@ -1,63 +1,47 @@
-# Elliptic Curve Visualization
+# ECC Visualization
 
-This repository contains a collection of scripts and tools for visualizing elliptic curves mapped onto a torus, particularly over finite fields. The scripts are written in Wolfram Language (Mathematica) and are intended for generating 3D visualizations of elliptic curve points in modular arithmetic.
+Interactive browser visualization for elliptic curves over finite fields.
 
-## Table of Contents
+The tool maps finite-field points onto a 3D torus and includes controls for curve parameters, prime modulus, Weierstrass and Montgomery forms, group order/discriminant, and point operations including `P + Q`, `2P`, `-P`, and `kP`.
 
-- [Introduction](#introduction)
-- [Features](#features)
-- [Installation](#installation)
-- [Usage](#usage)
-- [Example](#example)
-- [Contributing](#contributing)
-- [License](#license)
+## Run Locally
 
-## Introduction
-
-Elliptic curves are fundamental objects in number theory and cryptography. This project focuses on visualizing these curves over finite fields and mapping them onto the surface of a torus. The visualizations provide insights into the structure of elliptic curves and their properties when working in modular arithmetic.
-
-## Features
-
-- Visualization of elliptic curves over finite fields.
-- 3D mapping of elliptic curve points onto a torus.
-- Support for various parameters including curve coefficients, field size, and iterations.
-- Customizable rendering options such as mesh generation and curve thickness.
-
-## Installation
-
-To use these scripts, you need Wolfram Mathematica installed on your system.
-
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/slonweiss/elliptic-curve-visualization.git
-   ```
-2. Open the `.wl` scripts in Mathematica.
-
-## Usage
-
-The main script files are structured as follows:
-
-- `Elliptic-Curve-Loopv2.wl`: Handles the core loop for iterating through elliptic curve points and exporting visualizations.
-- `Elliptic-Curve-Visualization_Export-*.wl`: Multiple versions for experimenting with curve mapping and visual styles.
-- `WeierstrassCurvePlot`: The primary function used to plot the elliptic curves on a torus.
-
-To generate a visualization, you can execute the provided scripts in Mathematica. For example:
-
-```mathematica
-Get["path/to/Elliptic-Curve-Loopv2.wl"]
-WeierstrassCurvePlot[iterations, primeModulus]
+```bash
+npm install
+npm run dev
 ```
 
-## Example
+## Use as a Package
 
-Below is an example of the visualizations produced:
+```js
+import { mountEccVisualization } from "@slonweiss/ecc-visualization";
+import "@slonweiss/ecc-visualization/styles.css";
 
-![Example](examples/img_137.png)
+const controller = mountEccVisualization(document.getElementById("ecc-root"), {
+  analytics: (eventName, params) => {
+    console.log(eventName, params);
+  },
+  storageKeyPrefix: "my-site:"
+});
 
-## Contributing
+// Later, if needed:
+controller.destroy();
+```
 
-Contributions are welcome! Feel free to submit a pull request or open an issue to discuss improvements.
+## Options
+
+- `analytics(eventName, params)`: optional callback for interaction events.
+- `storageKeyPrefix`: optional prefix for localStorage keys.
+
+## Development
+
+```bash
+npm run test
+npm run build
+```
+
+Legacy Wolfram/Mathematica visualization experiments from the original project are kept under `legacy/wolfram` in the public repository.
 
 ## License
 
-This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
+MIT
